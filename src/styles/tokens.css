@@ -1,10 +1,14 @@
 :root {
-  --c-bg: #d1d3d4;
-  --c-surface: #f8f8f8;
+  --c-bg: #ffffff;
+  --c-surface: #ffffff;
   --c-card: #ffffff;
-  --c-text: #2b2b2b;
-  --c-muted: #6b7280;
-  --c-line: #e5e7eb;
+  --c-text: #141414;
+  --c-muted: #6f6f6f;
+  --c-line: #ececec;
+  --c-line-strong: #d6d6d6;
+  --c-black: #111111;
+  --c-accent: #e8a33c;
+  /* Palette de la feuille (couleurs des lignes de jeux et des filtres). */
   --c-olive: #4b6a4a;
   --c-blue: #005b9f;
   --c-teal: #00959f;
@@ -12,11 +16,14 @@
   --c-pink: #f26d7d;
   --c-yellow: #ffc222;
   --c-orange: #e25822;
-  --c-focus: #005b9f;
-  --font: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --c-focus: #111111;
+  --font:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
   --radius-sm: 6px;
-  --radius-md: 12px;
+  --radius-md: 10px;
   --radius-lg: 16px;
+  --radius-pill: 999px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -24,4 +31,5 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-10: 40px;
+  --shell-max: 900px;
 }

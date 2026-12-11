@@ -1,77 +1,58 @@
 import type React from 'react';
 import type { Jeu } from '@/types';
-import { GAME_PALETTE, pickGameVisual, type GameVisual } from '@/lib/colors';
-import { getBookStyle } from '@/lib/bookStyle';
+import { pickGameVisual, type GameVisual } from '@/lib/colors';
 
 interface GameCardProps {
   readonly jeu: Jeu;
-  /** Palette hexadécimale (par défaut GAME_PALETTE). */
-  readonly palette?: readonly string[] | undefined;
   readonly visual?: GameVisual | undefined;
-  readonly index?: number;
+  /** Libellés de critères affichés à droite de la ligne (ex. « Cartes / Quiz »). */
+  readonly meta?: string;
   readonly onOpen: (jeu: Jeu) => void;
   readonly onEdit?: (jeu: Jeu) => void;
 }
 
-export function GameCard({
-  jeu,
-  palette = GAME_PALETTE,
-  visual,
-  index = 0,
-  onOpen,
-  onEdit,
-}: GameCardProps) {
-  const { style } = getBookStyle(jeu.id, index);
-  const v = visual ?? pickGameVisual(jeu.id, palette);
+export function GameCard({ jeu, visual, meta, onOpen, onEdit }: GameCardProps) {
+  const v = visual ?? pickGameVisual(jeu.id);
 
   return (
     <div
-      className="game-card"
+      className="game-row"
       onClick={(event) => {
-        if ((event.target as HTMLElement).closest('.game-card__info-btn')) {
-          return;
-        }
+        if ((event.target as HTMLElement).closest('.game-row__edit')) return;
         onOpen(jeu);
       }}
       style={
         {
-          ...style,
-          transform: undefined,
           '--game-bg': v.background,
           '--game-fg': v.foreground,
-          '--game-spine': v.spine,
           '--game-fg-soft': v.foregroundSoft,
         } as React.CSSProperties
       }
     >
       <button
         type="button"
-        className="game-card__main"
+        className="game-row__main"
         onClick={(event) => {
           event.stopPropagation();
           onOpen(jeu);
         }}
         aria-label={`Ouvrir ${jeu.nom}`}
       >
-        <span className="game-card__title">{jeu.nom}</span>
+        <span className="game-row__title">{jeu.nom}</span>
+        {meta !== undefined && meta !== '' && <span className="game-row__meta">{meta}</span>}
       </button>
 
-      <div className="game-card__actions">
-        {onEdit && (
-          <button
-            type="button"
-            className="game-card__info-btn"
-            onClick={() => onEdit(jeu)}
-            aria-label={`Fiche et édition de ${jeu.nom}`}
-            title="Fiche du jeu / Éditer"
-          >
-            i
-          </button>
-        )}
-        <span className="game-card__diamond" aria-hidden="true">
-          ◆
-        </span>
-      </div>
+      {onEdit && (
+        <button
+          type="button"
+          className="game-row__edit"
+          onClick={() => onEdit(jeu)}
+          aria-label={`Fiche et édition de ${jeu.nom}`}
+          title="Fiche du jeu / Éditer"
+        >
+          i
+        </button>
+      )}
     </div>
   );
 }

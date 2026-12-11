@@ -9,7 +9,7 @@ export function FiltersPage() {
     <div className="screen__inner">
       <header className="page-header">
         <div>
-          <h1 className="page-title">Filtres</h1>
+          <h2 className="page-title">Filtres</h2>
           <p className="page-subtitle">Affinez la recherche</p>
         </div>
       </header>

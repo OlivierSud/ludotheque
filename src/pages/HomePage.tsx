@@ -4,6 +4,7 @@ import type { Jeu } from '@/types';
 import { filterGames } from '@/lib/filterGames';
 import { normalizeLien } from '@/lib/validation';
 import { GAME_PALETTE, pickGamesVisuals } from '@/lib/colors';
+import { gameMeta } from '@/lib/gameMeta';
 import { useData } from '@/context/DataContext';
 import { useFilters } from '@/context/FiltersContext';
 import { Filters } from '@/components/Filters';
@@ -85,16 +86,22 @@ export function HomePage() {
 
       {data !== null && (
         <>
-          {/* Desktop : affichage compact des filtres intégré */}
-          <div className="home__filters-desktop">
-            <Filters />
-          </div>
-
-          {/* Mobile : bouton + résumé des filtres actifs */}
-          <div className="home__filters-mobile">
+          <div className="toolbar">
             <button
               type="button"
-              className="mobile-filters-btn"
+              className="primary-button"
+              onClick={() => navigate('/jeu/nouveau')}
+              aria-label="Ajouter un jeu"
+            >
+              <span className="button-plus" aria-hidden="true">
+                +
+              </span>
+              Nouveau jeu
+            </button>
+
+            <button
+              type="button"
+              className="filters-button filters-button--mobile"
               onClick={() => setFiltersOpen(true)}
               aria-expanded={filtersOpen}
             >
@@ -104,7 +111,8 @@ export function HomePage() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.5"
+                strokeWidth="2"
+                strokeLinecap="round"
                 aria-hidden="true"
               >
                 <line x1="4" y1="6" x2="20" y2="6" />
@@ -112,10 +120,17 @@ export function HomePage() {
                 <line x1="4" y1="18" x2="20" y2="18" />
               </svg>
               Filtres
-              {activeCount > 0 && <span className="mobile-filters-btn__badge">{activeCount}</span>}
+              {activeCount > 0 && <span className="filters-button__badge">{activeCount}</span>}
             </button>
+          </div>
 
-            {/* Résumé des filtres actifs */}
+          {/* Desktop : affichage compact des filtres intégré */}
+          <div className="home__filters-desktop">
+            <Filters />
+          </div>
+
+          {/* Mobile : résumé des filtres actifs */}
+          <div className="home__filters-mobile">
             {activeChips.length > 0 && (
               <div className="mobile-active-chips" aria-label="Filtres actifs">
                 {activeChips.map((chip) => (
@@ -138,9 +153,9 @@ export function HomePage() {
             )}
           </div>
 
-          <p className="section-label section-label--results">Résultats ({jeux.length})</p>
+          <p className="section-label">Résultats ({jeux.length})</p>
 
-          <section className="results book-stack">
+          <section className="game-list" aria-label="Jeux">
             {jeux.length === 0 ? (
               <div className="state">Aucun jeu ne correspond aux filtres.</div>
             ) : (
@@ -148,9 +163,8 @@ export function HomePage() {
                 <GameCard
                   key={jeu.id}
                   jeu={jeu}
-                  palette={GAME_PALETTE}
                   visual={gameVisuals[index]}
-                  index={index}
+                  meta={gameMeta(jeu, data.criteres)}
                   onOpen={openGame}
                   onEdit={(j) => navigate(`/jeu/${j.id}`)}
                 />

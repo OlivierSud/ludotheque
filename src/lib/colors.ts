@@ -35,18 +35,19 @@ export function colorText(key: ColorKey): string {
 }
 
 /**
- * Palette de 8 couleurs vives pour les cartes de jeux :
- * Sun Yellow, Electric Cyan, Hot Pink, Royal Blue, Lime Green, Orange, Red, Violet.
+ * Palette de 7 couleurs pour les lignes de jeux (refonte 2026-12-11) :
+ * bleu ardoise, rouge, vert menthe, beige, violet, orange, ardoise foncé.
+ * L'ordre est sans importance : `pickGameColor` garantit deux couleurs différentes
+ * côte à côte.
  */
 export const GAME_PALETTE: readonly string[] = [
-  '#ffd600', // Sun Yellow
-  '#00d4ff', // Electric Cyan
-  '#ff0066', // Hot Pink
-  '#1e40ff', // Royal Blue
-  '#39ff14', // Lime Green
-  '#ff8c00', // Orange
-  '#ff2d2d', // Red
-  '#6a00ff', // Violet
+  '#5687a5',
+  '#ea3f35',
+  '#53cda4',
+  '#d8caae',
+  '#9f65a7',
+  '#eea340',
+  '#2f404e',
 ];
 
 /** Palette de secours quand la colonne `couleurs` de la feuille est absente ou vide. */
@@ -62,12 +63,10 @@ export function isHexColor(value: unknown): value is string {
 }
 
 export interface GameVisual {
-  /** Couleur de fond de la carte-livre. */
+  /** Couleur de fond de la ligne de jeu. */
   readonly background: string;
   /** Couleur de texte garantissant le meilleur contraste. */
   readonly foreground: string;
-  /** Variante pour le liseré gauche et les bordures. */
-  readonly spine: string;
   /** Couleur de texte translucide pour les éléments secondaires. */
   readonly foregroundSoft: string;
 }
@@ -110,18 +109,6 @@ export function contrastText(background: string): string {
   return contrastDark >= contrastLight ? DARK_TEXT : LIGHT_TEXT;
 }
 
-function mix(rgb: readonly [number, number, number], target: number, amount: number): string {
-  return (
-    '#' +
-    rgb
-      .map((channel) => {
-        const value = Math.round(channel + (target - channel) * amount);
-        return value.toString(16).padStart(2, '0');
-      })
-      .join('')
-  );
-}
-
 /**
  * Couleur tirée de façon pseudo-aléatoire mais stable pour un même jeu,
  * en évitant d'attribuer la même couleur que celle du jeu précédent (côte à côte).
@@ -154,7 +141,7 @@ export function pickGameColor(
   return color;
 }
 
-/** Fond, texte et liseré d'une carte-livre, dérivés d'une couleur de la palette. */
+/** Fond, texte et variante secondaire d'une ligne de jeu, dérivés d'une couleur de la palette. */
 export function pickGameVisual(
   id: string,
   palette: readonly string[] = GAME_PALETTE,
@@ -162,12 +149,9 @@ export function pickGameVisual(
 ): GameVisual {
   const background = pickGameColor(id, palette, prevColor);
   const foreground = contrastText(background);
-  const rgb = parseHex(background);
-  const dark = relativeLuminance(rgb) < 0.12;
   return {
     background,
     foreground,
-    spine: mix(rgb, dark ? 255 : 0, dark ? 0.25 : 0.2),
     foregroundSoft: `${foreground}${foreground === LIGHT_TEXT ? '38' : '2e'}`,
   };
 }

@@ -24,7 +24,7 @@ rechercher un jeu, en ajouter un — **sans compte, sans friction**, sur mobile 
 - Modifier un jeu existant et ajouter des options (écriture publique, protégée par Turnstile).
 - Menu **Réglages** : installation PWA, mentions légales, confidentialité, version.
 - Fonctionnement hors ligne en lecture (PWA installée).
-- Navigation mobile par barre d'onglets (Jeux / Filtres / Liste).
+- Navigation à deux vues (Filtres / Liste des jeux), en bas sur mobile et en haut sur desktop.
 
 ### Exclu (v1)
 

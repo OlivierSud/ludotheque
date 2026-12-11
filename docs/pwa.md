@@ -60,8 +60,8 @@ métier vivent dans Google Sheets : rien n'est perdu côté utilisateur.
 | ----------------------------- | -------------------------------------------------------------- |
 | `vite.config.ts`              | `manifest`, `workbox`, `registerType`, `injectRegister: false` |
 | `src/vite-env.d.ts`           | types de `virtual:pwa-register`                                |
-| `public/icons/*`              | icônes 192 / 512 / maskable                                    |
-| `public/apple-touch-icon.png` | icône iOS (180 px, opaque)                                     |
+| `public/icons/*`              | icônes 192 / 512 / maskable dérivées de `apple-touch-icon.png` |
+| `public/apple-touch-icon.png` | icône maître (source unique, favicon + iOS)                    |
 
 `injectRegister: false` : l'enregistrement est fait dans `src/main.tsx` pour maîtriser le moment
 et le comportement.
@@ -75,7 +75,10 @@ registerSW({ immediate: true });
 
 ## Icônes
 
-- Remplacer les icônes provisoires par celles de la charte graphique.
+- `public/apple-touch-icon.png` est la **source unique** : le favicon (`index.html`), l'icône iOS
+  et les icônes du manifest en sont dérivées.
+- Pour changer l'icône, remplacer ce fichier puis régénérer `public/icons/*` (192, 512, maskable
+  192 et maskable 512). Le maskable garde l'illustration dans les 80 % centraux.
 - `maskable` : contenu dans les 80 % centraux (zone de sécurité Android).
 - `apple-touch-icon` : fond opaque, pas de transparence.
 - Vérifier le rendu sur Android (mask) et iOS (coins arrondis automatiques).

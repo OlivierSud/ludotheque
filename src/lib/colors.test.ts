@@ -79,16 +79,16 @@ describe('contrastText', () => {
     expect(contrastText('#ffffff')).toBe('#2b2b2b');
   });
 
-  it('garantit un texte lisible sur les 8 couleurs de GAME_PALETTE', () => {
+  it('garantit un texte lisible sur les 7 couleurs de GAME_PALETTE', () => {
     for (const color of GAME_PALETTE) {
       const text = contrastText(color);
       expect(['#ffffff', '#2b2b2b']).toContain(text);
     }
-    // Jaune et vert lime vifs imposent un texte sombre
-    expect(contrastText('#ffd600')).toBe('#2b2b2b');
-    expect(contrastText('#39ff14')).toBe('#2b2b2b');
-    // Bleu royal et violet imposent un texte blanc
-    expect(contrastText('#1e40ff')).toBe('#ffffff');
-    expect(contrastText('#6a00ff')).toBe('#ffffff');
+    // Beige et orange imposent un texte sombre
+    expect(contrastText('#d8caae')).toBe('#2b2b2b');
+    expect(contrastText('#eea340')).toBe('#2b2b2b');
+    // Bleu ardoise et ardoise foncé imposent un texte blanc
+    expect(contrastText('#5687a5')).toBe('#ffffff');
+    expect(contrastText('#2f404e')).toBe('#ffffff');
   });
 });

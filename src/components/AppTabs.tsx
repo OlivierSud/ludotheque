@@ -3,7 +3,7 @@ import { useUnsavedChanges } from '@/context/UnsavedChangesContext';
 
 const LIST_PATHS = ['/liste', '/jeu'];
 
-export function MobileTabBar() {
+export function AppTabs() {
   const location = useLocation();
   const { attemptNavigate } = useUnsavedChanges();
 
@@ -13,12 +13,12 @@ export function MobileTabBar() {
   const isFiltersActive = !isListActive;
 
   return (
-    <nav className="mobile-tab-bar" aria-label="Navigation principale" role="tablist">
+    <nav className="app-tabs" aria-label="Navigation principale" role="tablist">
       <button
         type="button"
         role="tab"
         aria-selected={isFiltersActive}
-        className={`mobile-tab mobile-tab--filters ${isFiltersActive ? 'mobile-tab--active' : 'mobile-tab--inactive'}`}
+        className={`app-tab ${isFiltersActive ? 'app-tab--active' : ''}`}
         onClick={() => attemptNavigate('/')}
       >
         Filtres
@@ -27,7 +27,7 @@ export function MobileTabBar() {
         type="button"
         role="tab"
         aria-selected={isListActive}
-        className={`mobile-tab mobile-tab--list ${isListActive ? 'mobile-tab--active' : 'mobile-tab--inactive'}`}
+        className={`app-tab ${isListActive ? 'app-tab--active' : ''}`}
         onClick={() => attemptNavigate('/liste')}
       >
         Liste des jeux

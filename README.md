@@ -8,9 +8,9 @@ Google Sheet via un Web App Google Apps Script, et protège les écritures avec 
 [![Déploiement](https://github.com/OlivierSud/ludotheque/actions/workflows/deploy.yml/badge.svg)](https://github.com/OlivierSud/ludotheque/actions/workflows/deploy.yml)
 
 > **État du projet : implémentation v1 en cours.**
-> Le socle technique est prêt et une première interface est livrée à partir de la maquette reçue
-> (placement). Les critères et options sont lus à l'exécution depuis Google Sheets. Style
-> provisoire, en attente de la maquette définitive. Voir la [roadmap](docs/roadmap.md).
+> Le socle technique est prêt et l'interface applique la refonte visuelle du 2026-12-11
+> (fond blanc, lignes colorées, logo LUDOTHÈQUE). Les critères et options sont lus à
+> l'exécution depuis Google Sheets. Voir la [roadmap](docs/roadmap.md).
 
 ## Principes
 
@@ -99,7 +99,7 @@ vérifie Node.js, installe les dépendances si besoin, démarre le serveur et ou
 ├── .opencode/skills/     # skills agents IA (ponytail, ludotheque)
 ├── backend/apps-script/  # code du Web App Apps Script (à créer)
 ├── docs/                 # règles du projet, lisibles par un humain et un agent IA
-├── public/               # 404.html, favicon, icônes PWA (provisoires)
+├── public/               # 404.html, logo, icône maître et icônes PWA
 ├── src/                  # accueillera le code de l'application
 ├── index.html            # coquille HTML (#root)
 ├── start-local.cmd       # lanceur Windows (serveur local)
@@ -141,13 +141,12 @@ définir la variable de dépôt `VITE_BASE_PATH=/`. Détails et dépannage :
 
 ## Prochaines étapes
 
-1. Recevoir les wireframes, la maquette et les références de style
-   ([docs/design.md](docs/design.md)).
+1. Itérer sur la refonte visuelle avec l'utilisateur ([docs/design.md](docs/design.md)).
 2. Trancher les questions ouvertes de [docs/decisions.md](docs/decisions.md).
 3. Mettre en place la Google Sheet, le Web App Apps Script et Turnstile
    ([docs/data-google-sheet.md](docs/data-google-sheet.md), [docs/security.md](docs/security.md)).
 4. Développer les écrans, mobile d'abord, puis les tests.
-5. Remplacer les icônes PWA provisoires par celles de la charte graphique.
+5. Fournir une source ≥ 512 px pour régénérer des icônes PWA nettes.
 
 ## Contribuer
 

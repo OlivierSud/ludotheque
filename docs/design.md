@@ -89,10 +89,60 @@ Les couleurs vives imposent des précautions :
 6. Corriger les écarts ; documenter tout écart validé.
 7. Faire valider avant de passer à l'écran suivant.
 
-## Maquette reçue — principe de placement (2026-10-29)
+## Maquette actuelle — refonte du 2026-12-11
+
+Source : capture mobile fournie par l'utilisateur, complétée par le logo `LUDOTHÈQUE` en
+lettres creuses (`public/brand/titre-ludotheque.png`). Cette refonte remplace le principe de
+placement du 2026-10-29 (conservé ci-dessous comme historique).
+
+### Principes visuels
+
+- Fond blanc, texte noir, aucun ombrage de carte : la page est pleine largeur, contenu centré
+  (`max-width: 900px`).
+- En-tête : logo image (titre + sous-titre inclus) à gauche, bouton Réglages (curseurs) à droite.
+- Boutons en pilule : noir plein pour l'action principale (« + Nouveau jeu »), blanc bordé pour
+  les actions secondaires (« Filtres »).
+- Navigation à deux vues : « Filtres » et « Liste des jeux ». Barre fixe en bas sur mobile,
+  barre en haut sur desktop ; la vue active est une pilule noire, l'autre un libellé discret.
+
+### Typographie
+
+Police **Inter** (SIL OFL 1.1), auto-hébergée en woff2 (`src/assets/fonts/`, déclarée dans
+`src/styles/fonts.css`). Hiérarchie appliquée :
+
+| Rôle                                                       | Graisse | Détail                        |
+| ---------------------------------------------------------- | ------- | ----------------------------- |
+| Noms des jeux dans les blocs                               | 700     | `letter-spacing: -0.02em`     |
+| Intitulés en capitales (FICHE DE JEU, NOM DU JEU, FORMAT…) | 600     | `letter-spacing: 0.04em`      |
+| Boutons et badges (Nouveau jeu, Filtres, tags, pastilles)  | 500     | lecture nette sur fond coloré |
+| Descriptions et champs de formulaire                       | 400     | 14 à 16 px                    |
+
+### Liste des jeux
+
+- Une ligne colorée par jeu (rayon 8 px, hauteur ~42 px), nom en gras à gauche et jusqu'à deux
+  libellés de critères à droite, dans une teinte atténuée.
+- Couleurs des lignes : `GAME_PALETTE` de `src/lib/colors.ts` — `#5687a5`, `#ea3f35`, `#53cda4`,
+  `#d8caae`, `#9f65a7`, `#eea340`, `#2f404e` — avec texte blanc ou sombre selon le contraste.
+  Aucune couleur identique sur deux lignes adjacentes.
+- Le clic ouvre le site du jeu ; le bouton `i` ouvre la fiche d'édition.
+
+### Filtres
+
+- Vue « Filtres » sur desktop : panneau de filtres en ligne au-dessus des résultats.
+- Liste des jeux : bouton pilule « Filtres » qui ouvre une modale (feuille basse sur mobile,
+  boîte centrée sur desktop).
+- Pastilles blanches bordées ; une option active reprend la couleur de sa catégorie.
+
+### Formulaire, réglages et pages légales
+
+- Même langage : fond blanc, filets fins, titres en majuscules espacées, boutons pilule noirs,
+  champs soulignés. Aucun composant ou couleur supplémentaire.
+
+## Maquette reçue — principe de placement (2026-10-29) — historique
 
 Source : `gemini-code-1793275109642.html` (fichier fourni par l'utilisateur). Le style est
-provisoire et pourra évoluer ; la **structure et le placement** font foi.
+provisoire et pourra évoluer ; la **structure et le placement** font foi. **Remplacé par la
+refonte du 2026-12-11 ci-dessus.**
 
 ### Palette extraite
 
@@ -109,7 +159,8 @@ provisoire et pourra évoluer ; la **structure et le placement** font foi.
 | fond     | #D1D3D4 | fond de page                     |
 | texte    | #2B2B2B | texte principal                  |
 
-Typographie : Helvetica Neue (système) ; pas de webfont payante.
+Typographie (historique) : Helvetica Neue (système) ; pas de webfont payante. Remplacée par Inter
+(voir la section « Typographie » de la refonte du 2026-12-11).
 
 ### Disposition desktop (carte centrée, max 1024 px, hauteur 85 vh)
 

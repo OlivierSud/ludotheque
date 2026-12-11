@@ -32,6 +32,8 @@ export function useInstallPrompt(): InstallPromptState {
     // Si l'événement avait déjà été capturé globalement avant le montage,
     // on le consomme maintenant et on vide la référence globale.
     if (window.__pwaInstallEvent !== null && deferred === null) {
+      // Initialisation unique depuis un système externe (événement capturé dans index.html).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDeferred(window.__pwaInstallEvent);
       window.__pwaInstallEvent = null;
     }

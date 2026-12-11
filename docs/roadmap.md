@@ -34,7 +34,7 @@ Séquence de travail. Pas de dates : chaque phase démarre quand la précédente
 - [x] Vite + React + TypeScript strict
 - [x] ESLint, Prettier, Vitest
 - [x] CI (lint, types, tests, build) + déploiement GitHub Pages
-- [x] PWA configurée (manifest, service worker, icônes provisoires)
+- [x] PWA configurée (manifest, service worker, icônes)
 - [x] `start-local.cmd`
 - [x] Documentation et règles pour agents IA
 
@@ -47,9 +47,10 @@ Séquence de travail. Pas de dates : chaque phase démarre quand la précédente
 **Objectif** : lever toutes les ambiguïtés avant d'écrire l'interface.
 
 - [x] Recevoir une maquette de principe (placement) — `gemini-code-1793275109642.html`
+- [x] Recevoir la maquette de refonte et le logo — 2026-12-11, D-032
 - [ ] Recevoir les wireframes mobile + desktop et les références de style
 - [x] Extraire la palette et les espacements (design tokens)
-- [x] Confirmer la navigation mobile (barre d'onglets) — D-016
+- [x] Confirmer la navigation à deux vues (D-016, remplacée par D-032)
 - [ ] Valider la liste des filtres et des catégories
 - [x] Trancher Q1–Q4 (D-009 à D-012)
 - [x] Trancher Q13–Q17 (D-013 à D-017)

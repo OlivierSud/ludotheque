@@ -30,7 +30,7 @@ export default defineConfig({
       // L'enregistrement sera fait dans l'application via `virtual:pwa-register`
       // (voir docs/pwa.md) pour maîtriser la bannière de mise à jour.
       injectRegister: false,
-      includeAssets: ['favicon.svg', 'favicon.png', 'apple-touch-icon.png'],
+      includeAssets: ['apple-touch-icon.png', 'brand/titre-ludotheque.png'],
       manifest: {
         name: 'La Ludothèque',
         short_name: 'Ludothèque',
@@ -39,8 +39,8 @@ export default defineConfig({
         dir: 'ltr',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#005b9f',
-        background_color: '#f8f8f8',
+        theme_color: '#ffffff',
+        background_color: '#ffffff',
         start_url: base,
         scope: base,
         categories: ['games', 'entertainment', 'lifestyle'],
@@ -72,7 +72,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2}'],
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
